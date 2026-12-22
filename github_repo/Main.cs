@@ -2,7 +2,7 @@ using System;
 using MelonLoader;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(GrannyCheat.Main), "Granny Cheat", "1.2.0", "SubQ")]
+[assembly: MelonInfo(typeof(GrannyCheat.Main), "Granny Cheat", "1.2.1", "SubQ")]
 [assembly: MelonGame(null, null)]
 
 namespace GrannyCheat;

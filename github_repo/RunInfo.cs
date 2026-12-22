@@ -14,6 +14,7 @@ public static class RunInfo
 
     private static float _start;
     private static float _end;
+    private static float _gameTime = -1f;
 
     private static string _menuDiff = "?";
     private static int _menuPreset;
@@ -51,6 +52,7 @@ public static class RunInfo
     {
         _start = Time.realtimeSinceStartup;
         _end = 0f;
+        _gameTime = -1f;
         Active = true;
         EndScreen = false;
         Seed = 0;
@@ -72,6 +74,12 @@ public static class RunInfo
         if (!Active) return;
         Active = false;
         _end = Time.realtimeSinceStartup;
+        try
+        {
+            if (Game.Status != null && Game.Status.TimerCurrentRun > 0.01f)
+                _gameTime = Game.Status.TimerCurrentRun;
+        }
+        catch { }
         EndScreen = true;
         try { Time.timeScale = 0f; } catch { }
     }
@@ -93,7 +101,7 @@ public static class RunInfo
     {
         get
         {
-            var t = (_end > 0f ? _end : Time.realtimeSinceStartup) - _start;
+            var t = _gameTime >= 0f ? _gameTime : (_end > 0f ? _end : Time.realtimeSinceStartup) - _start;
             if (t < 0f) t = 0f;
             var ts = TimeSpan.FromSeconds(t);
             return ts.TotalHours >= 1d ? ts.ToString(@"h\:mm\:ss\.fff") : ts.ToString(@"mm\:ss\.fff");
